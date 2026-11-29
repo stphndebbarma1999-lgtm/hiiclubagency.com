@@ -871,10 +871,10 @@ main > section:not(:last-of-type) { padding-bottom: var(--s9); }
 .inner-hero.has-pic .hero-text p { margin-top: var(--s3); }
 .inner-hero.has-pic .btn-group { justify-content: flex-start; }
 .inner-hero.has-pic .ext-note { margin: var(--s4) 0 0; }
-@media (max-width: 600px) {
-  .hero-text h1, .hero-text .hero-title__brand { font-size: clamp(1.5rem, 6.6vw, 2.1rem); }
-  .hero-text .hero-title__message { font-size: clamp(1.15rem, 5vw, 1.6rem); }
-  .hero-text p, .hero-text .hero-sub { font-size: .95rem; line-height: 1.55; }
-  .hero-text .eyebrow, .hero-text .section-tag { font-size: .7rem; letter-spacing: .12em; }
-}
 @media (prefers-reduced-motion: reduce) { .hero-pic img { animation: none; } }
+/* Phones/tablets: hero image below the description, above the buttons */
+@media (max-width: 899px) {
+  .hero-split { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "pic" "actions"; row-gap: var(--s5); }
+  .hero-pic { justify-self: center; width: min(240px, 68vw); }
+}
+.inner-hero { border-bottom: 0; }
