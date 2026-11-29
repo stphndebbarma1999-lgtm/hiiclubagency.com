@@ -925,3 +925,11 @@ main > section:not(:last-of-type) { padding-bottom: var(--s9); }
   75%      { transform: rotateY(-18deg) rotateZ(-2deg) translateY(-8px); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-pic img, .hero-pic:active img { animation: none; } }
+
+/* ---- Interactive 3D spin (drag or tap the hero image) ---- */
+.hero-pic { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.hero-pic.is-dragging { cursor: grabbing; }
+.hero-spin { display: block; transform-style: preserve-3d; will-change: transform; }
+.hero-pic.is-dragging img, .hero-pic.is-spinning img { animation-play-state: paused; }
+.hero-pic img { -webkit-user-drag: none; pointer-events: none; }
+.hero-pic img, .hero-spin { backface-visibility: visible; -webkit-backface-visibility: visible; }

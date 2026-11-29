@@ -225,4 +225,58 @@ document.addEventListener('DOMContentLoaded', function () {
   ['pointerup', 'pointercancel', 'dragstart'].forEach(function (t) { document.addEventListener(t, release, { passive: true }); });
   document.addEventListener('scroll', release, { passive: true });
 
+  /* ---- Hero image: drag to spin in 3D, tap for a full spin ---- */
+  document.querySelectorAll('.hero-pic').forEach(function (pic) {
+    var img = pic.querySelector('img');
+    if (!img) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var spin = document.createElement('span');
+    spin.className = 'hero-spin';
+    img.parentNode.insertBefore(spin, img);
+    spin.appendChild(img);
+
+    var rotY = 0, rotX = 0, vel = 0, startX = 0, startY = 0, lastX = 0, lastT = 0, moved = 0, dragging = false, raf = 0;
+    function apply() { spin.style.transform = 'rotateY(' + rotY + 'deg) rotateX(' + rotX + 'deg)'; }
+    function settle() {
+      cancelAnimationFrame(raf);
+      pic.classList.add('is-spinning');
+      (function step() {
+        if (Math.abs(vel) > 0.15) {           /* coast with friction */
+          rotY += vel; vel *= 0.95; rotX *= 0.9; apply(); raf = requestAnimationFrame(step); return;
+        }
+        var target = Math.round(rotY / 360) * 360;   /* glide back to facing forward */
+        rotY += (target - rotY) * 0.12; rotX *= 0.85; apply();
+        if (Math.abs(target - rotY) > 0.3 || Math.abs(rotX) > 0.3) { raf = requestAnimationFrame(step); return; }
+        rotY = 0; rotX = 0; spin.style.transform = ''; pic.classList.remove('is-spinning');
+      })();
+    }
+    pic.addEventListener('pointerdown', function (e) {
+      if (reduce) return;
+      dragging = true; moved = 0; vel = 0;
+      startX = lastX = e.clientX; startY = e.clientY; lastT = performance.now();
+      cancelAnimationFrame(raf);
+      pic.classList.add('is-dragging');
+      try { pic.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    pic.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX, now = performance.now();
+      moved += Math.abs(dx);
+      rotY += dx * 0.9;
+      rotX = Math.max(-20, Math.min(20, -(e.clientY - startY) * 0.25));
+      vel = dx * 0.9 * (16 / Math.max(8, now - lastT));
+      lastX = e.clientX; lastT = now;
+      apply();
+    });
+    function end() {
+      if (!dragging) return;
+      dragging = false;
+      pic.classList.remove('is-dragging');
+      if (moved < 6) vel = 22;                 /* a tap: one full 3D spin */
+      settle();
+    }
+    pic.addEventListener('pointerup', end);
+    pic.addEventListener('pointercancel', end);
+  });
+
 });
