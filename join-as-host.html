@@ -33,7 +33,8 @@
   <meta name="theme-color" content="#E0184A">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261127-23">
+  <link rel="preload" as="image" href="/hero-host-300.webp" imagesrcset="/hero-host-300.webp 300w, /hero-host-600.webp 600w" imagesizes="(max-width: 768px) 38vw, 300px" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=20261129-1">
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -64,7 +65,7 @@
       "isPartOf": {
         "@id": "https://hiiclubagency.com/#website"
       },
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-29",
       "inLanguage": "en-IN",
       "breadcrumb": {
         "@type": "BreadcrumbList",
@@ -182,16 +183,23 @@
   <main id="main-content">
 
     <!-- INNER HERO -->
-    <section class="inner-hero" aria-labelledby="host-hero-heading">
-      <div class="container">
-        <span class="section-tag">Host Registration</span>
-        <h1 id="host-hero-heading">Join Hiiclub as a Host</h1>
-        <p>Become a Hiiclub host with our step-by-step guide: download the app, complete your profile and pass the interview. Review host requirements, video-call rates and payment details.</p>
-        <div class="btn-group" style="justify-content:center">
-          <a href="https://www.theamigas.com/agency-anchor-invite?union_invite_code=w0RUL8" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cta="host-apply-external">Open host application</a>
-          <a href="https://wa.me/919233262700?text=Hi%2C%20I%20have%20a%20question%20about%20Hiiclub%20host%20registration." class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-cta="host-whatsapp-help">Ask a question on WhatsApp</a>
+    <section class="inner-hero has-pic" aria-labelledby="host-hero-heading">
+      <div class="container hero-split">
+        <div class="hero-text">
+          <span class="section-tag">Host Registration</span>
+          <h1 id="host-hero-heading">Join Hiiclub as a Host</h1>
+          <p>Become a Hiiclub host with our step-by-step guide: download the app, complete your profile and pass the interview. Review host requirements, video-call rates and payment details.</p>
         </div>
-        <p class="ext-note">The host application opens on an external page at theamigas.com in a new tab. You submit it there, not on this website.</p>
+        <div class="hero-pic">
+          <img src="/hero-host-300.webp" srcset="/hero-host-300.webp 300w, /hero-host-600.webp 600w" sizes="(max-width: 768px) 38vw, 300px" alt="Hiiclub host on a video call with Host and Online status" width="300" height="368" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-actions">
+          <div class="btn-group">
+            <a href="https://www.theamigas.com/agency-anchor-invite?union_invite_code=w0RUL8" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cta="host-apply-external">Open host application</a>
+            <a href="https://wa.me/919233262700?text=Hi%2C%20I%20have%20a%20question%20about%20Hiiclub%20host%20registration." class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-cta="host-whatsapp-help">Ask a question on WhatsApp</a>
+          </div>
+          <p class="ext-note">The host application opens on an external page at theamigas.com in a new tab. You submit it there, not on this website.</p>
+        </div>
       </div>
     </section>
 

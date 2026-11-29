@@ -33,7 +33,8 @@
   <meta name="theme-color" content="#E0184A">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261127-23">
+  <link rel="preload" as="image" href="/hero-agency-300.webp" imagesrcset="/hero-agency-300.webp 300w, /hero-agency-600.webp 600w" imagesizes="(max-width: 768px) 38vw, 300px" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=20261129-1">
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -64,7 +65,7 @@
       "isPartOf": {
         "@id": "https://hiiclubagency.com/#website"
       },
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-29",
       "inLanguage": "en-IN",
       "breadcrumb": {
         "@type": "BreadcrumbList",
@@ -182,16 +183,23 @@
   <main id="main-content">
 
     <!-- INNER HERO -->
-    <section class="inner-hero" aria-labelledby="agency-hero-heading">
-      <div class="container">
-        <span class="section-tag">Agency Application</span>
-        <h1 id="agency-hero-heading">Start Your Hiiclub Agency</h1>
-        <p>Start your Hiiclub agency and invite hosts and sub-agents with our step-by-step guides. Review agency requirements, commission tiers and weekly payment details.</p>
-        <div class="btn-group" style="justify-content:center">
-          <a href="https://oms.hiiclub.live/h5/agency-register?parent_invite_code=w0RUL8" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cta="agency-apply-external">Open agency application</a>
-          <a href="https://wa.me/919233262700?text=Hi%2C%20I%20have%20a%20question%20about%20Hiiclub%20agency%20registration." class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-cta="agency-whatsapp-help">Ask a question on WhatsApp</a>
+    <section class="inner-hero has-pic" aria-labelledby="agency-hero-heading">
+      <div class="container hero-split">
+        <div class="hero-text">
+          <span class="section-tag">Agency Application</span>
+          <h1 id="agency-hero-heading">Start Your Hiiclub Agency</h1>
+          <p>Start your Hiiclub agency and invite hosts and sub-agents with our step-by-step guides. Review agency requirements, commission tiers and weekly payment details.</p>
         </div>
-        <p class="ext-note">The application opens the app&rsquo;s agency form on oms.hiiclub.live in a new tab. Already have an agency? <a class="text-link" href="/#agency-login">Agency login help</a>.</p>
+        <div class="hero-pic">
+          <img src="/hero-agency-300.webp" srcset="/hero-agency-300.webp 300w, /hero-agency-600.webp 600w" sizes="(max-width: 768px) 38vw, 300px" alt="Hiiclub agency screen with host profiles and team growth stats" width="300" height="362" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-actions">
+          <div class="btn-group">
+            <a href="https://oms.hiiclub.live/h5/agency-register?parent_invite_code=w0RUL8" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cta="agency-apply-external">Open agency application</a>
+            <a href="https://wa.me/919233262700?text=Hi%2C%20I%20have%20a%20question%20about%20Hiiclub%20agency%20registration." class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-cta="agency-whatsapp-help">Ask a question on WhatsApp</a>
+          </div>
+          <p class="ext-note">The application opens the app&rsquo;s agency form on oms.hiiclub.live in a new tab. Already have an agency? <a class="text-link" href="/#agency-login">Agency login help</a>.</p>
+        </div>
       </div>
     </section>
 

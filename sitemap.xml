@@ -2,12 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hiiclubagency.com/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <image:image><image:loc>https://hiiclubagency.com/hero-1190.webp</image:loc></image:image>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://hiiclubagency.com/hero-home-600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hiiclubagency.com/join-as-agency.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://hiiclubagency.com/hero-agency-600.webp</image:loc></image:image>
     <image:image><image:loc>https://hiiclubagency.com/tutorials/hiiclub/agency-creation/01-download-hiiclub.webp</image:loc></image:image>
     <image:image><image:loc>https://hiiclubagency.com/tutorials/hiiclub/agency-creation/02-sign-in-with-google.webp</image:loc></image:image>
     <image:image><image:loc>https://hiiclubagency.com/tutorials/hiiclub/agency-creation/03-choose-an-account.webp</image:loc></image:image>
@@ -31,7 +32,8 @@
   </url>
   <url>
     <loc>https://hiiclubagency.com/join-as-host.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://hiiclubagency.com/hero-host-600.webp</image:loc></image:image>
     <image:image><image:loc>https://hiiclubagency.com/tutorials/hiiclub/host-registration/01-open-the-invitation-link.webp</image:loc></image:image>
     <image:image><image:loc>https://hiiclubagency.com/tutorials/hiiclub/host-registration/02-download-the-app.webp</image:loc></image:image>
     <image:image><image:loc>https://hiiclubagency.com/tutorials/hiiclub/host-registration/03-install-hiiclub.webp</image:loc></image:image>
@@ -50,7 +52,7 @@
   </url>
   <url>
     <loc>https://hiiclubagency.com/blog.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://hiiclubagency.com/safe-hiiclub-registration.html</loc>
