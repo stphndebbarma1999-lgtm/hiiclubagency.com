@@ -878,3 +878,30 @@ main > section:not(:last-of-type) { padding-bottom: var(--s9); }
   .hero-pic { justify-self: center; width: min(240px, 68vw); }
 }
 .inner-hero { border-bottom: 0; }
+
+/* ---- Animated hero image ---- */
+.hero-pic { position: relative; isolation: isolate; }
+/* soft pulsing glow behind the phones */
+.hero-pic::before {
+  content: ''; position: absolute; inset: 12% 6% 6%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 210, 225, .75), rgba(255, 120, 160, .35) 55%, transparent 75%);
+  filter: blur(8px); animation: heroGlow 4s ease-in-out infinite;
+}
+/* entrance, then a gentle float with a slight sway */
+.hero-pic img {
+  animation: heroIn .9s cubic-bezier(.2, .8, .2, 1) both, heroFloat 6s ease-in-out .9s infinite;
+  transform-origin: 50% 80%;
+}
+.hero-pic:active img { animation: heroIn .9s both, heroFloat 6s ease-in-out .9s infinite, heroPop .4s ease; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(28px) scale(.9) rotate(-3deg); } to { opacity: 1; transform: none; } }
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(1.2deg); }
+  50% { transform: translateY(-12px) rotate(0deg); }
+  75% { transform: translateY(-6px) rotate(-1.2deg); }
+}
+@keyframes heroGlow { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes heroPop { 50% { scale: 1.05; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-pic img, .hero-pic:active img, .hero-pic::before { animation: none; }
+}
