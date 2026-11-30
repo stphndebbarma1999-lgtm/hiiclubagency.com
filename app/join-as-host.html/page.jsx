@@ -1,3 +1,4 @@
+import { HeroPhones } from '../_components/hero-phones'
 import { SitePage } from '../_components/site-page'
 import { TutorialViewer } from '../_components/tutorial-viewer'
 
@@ -134,7 +135,7 @@ const structuredData = {
 
 export default function Page() {
   return (
-    <SitePage currentPath={"/join-as-host.html"} structuredData={structuredData} hero={{ src: "/hero-host-300.webp", srcSet: "/hero-host-300.webp 300w, /hero-host-600.webp 600w", sizes: "(max-width: 899px) 240px, 300px" }}>
+    <SitePage currentPath={"/join-as-host.html"} structuredData={structuredData}>
       {/* Breadcrumb */}
       <nav className="breadcrumb-bar" aria-label="Breadcrumb">
         <div className="container">
@@ -156,11 +157,7 @@ export default function Page() {
               <h1 id="host-hero-heading">Join Hiiclub as a Host</h1>
               <p>Become a Hiiclub host with our step-by-step guide: download the app, complete your profile and pass the interview. Review host requirements, video-call rates and payment details.</p>
             </div>
-            <div className="hero-pic">
-              <span className="hero-spin">
-                <img src="/hero-host-300.webp" srcSet="/hero-host-300.webp 300w, /hero-host-600.webp 600w" sizes="(max-width: 899px) 240px, 300px" alt="Hiiclub host on a video call with Host and Online status" width="300" height="368" loading="eager" fetchPriority="high" decoding="async" />
-              </span>
-            </div>
+            <HeroPhones variant="host" />
             <div className="hero-actions">
               <div className="btn-group">
                 <a href="https://www.theamigas.com/agency-anchor-invite?union_invite_code=w0RUL8" className="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cta="host-apply-external">Open host application</a>

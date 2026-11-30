@@ -1,3 +1,4 @@
+import { HeroPhones } from './_components/hero-phones'
 import { SitePage } from './_components/site-page'
 
 export const metadata = {
@@ -142,7 +143,7 @@ const structuredData = {
 
 export default function Page() {
   return (
-    <SitePage currentPath={"/"} structuredData={structuredData} hero={{ src: "/hero-home-300.webp", srcSet: "/hero-home-300.webp 300w, /hero-home-600.webp 600w", sizes: "(max-width: 899px) 240px, 300px" }}>
+    <SitePage currentPath={"/"} structuredData={structuredData}>
       <main id="main-content">
 
         {/* 1. HERO */}
@@ -156,11 +157,7 @@ export default function Page() {
               </h1>
               <p className="hero-sub">Register your Hiiclub agency or create your Hiiclub host ID with our easy step-by-step guides. Check video-call rates, agency commission tiers and payment details, with WhatsApp help at every step.</p>
             </div>
-            <div className="hero-pic">
-              <span className="hero-spin">
-                <img src="/hero-home-300.webp" srcSet="/hero-home-300.webp 300w, /hero-home-600.webp 600w" sizes="(max-width: 899px) 240px, 300px" alt="Three phones showing Hiiclub Discover and Popular host profiles" width="300" height="364" loading="eager" fetchPriority="high" decoding="async" />
-              </span>
-            </div>
+            <HeroPhones variant="home" />
             <div className="hero-actions">
               <div className="btn-group">
                 <a href="/join-as-agency.html" className="btn btn-primary" data-cta="home-agency-guide">Join as Agency <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M11.3 4.3 9.9 5.7 13.2 9H3v2h10.2l-3.3 3.3 1.4 1.4L17 10z" /></svg></a>

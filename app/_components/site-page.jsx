@@ -38,10 +38,9 @@ function SiteHeader({ currentPath }) {
   )
 }
 
-export function SitePage({ children, currentPath, hero, structuredData }) {
+export function SitePage({ children, currentPath, structuredData }) {
   return (
     <>
-      {hero && <link rel="preload" as="image" href={hero.src} imageSrcSet={hero.srcSet} imageSizes={hero.sizes} fetchPriority="high" />}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}

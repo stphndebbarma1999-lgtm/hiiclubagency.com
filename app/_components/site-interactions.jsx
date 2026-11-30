@@ -219,7 +219,7 @@ function initializeInteractions() {
   /* ---- Hero image: drag to spin in 3D, tap for a full spin ---- */
   document.querySelectorAll('.hero-pic').forEach(function (pic) {
     const spin = pic.querySelector('.hero-spin');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     var rotY = 0, rotX = 0, vel = 0, startY = 0, lastX = 0, lastT = 0, moved = 0, dragging = false, raf = 0;
     cleanup.push(() => cancelAnimationFrame(raf));
@@ -238,7 +238,7 @@ function initializeInteractions() {
       })();
     }
     listen(pic, 'pointerdown', function (e) {
-      if (reduce) return;
+      if (reduce.matches || !e.isPrimary || e.button !== 0) return;
       dragging = true; moved = 0; vel = 0;
       lastX = e.clientX; startY = e.clientY; lastT = performance.now();
       cancelAnimationFrame(raf);
@@ -246,7 +246,7 @@ function initializeInteractions() {
       try { pic.setPointerCapture(e.pointerId); } catch (err) {}
     });
     listen(pic, 'pointermove', function (e) {
-      if (!dragging) return;
+      if (!dragging || !e.isPrimary) return;
       var dx = e.clientX - lastX, now = performance.now();
       moved += Math.abs(dx);
       rotY += dx * 0.9;
@@ -255,15 +255,21 @@ function initializeInteractions() {
       lastX = e.clientX; lastT = now;
       apply();
     });
-    function end() {
-      if (!dragging) return;
+    function end(e) {
+      if (!dragging || !e.isPrimary) return;
       dragging = false;
       pic.classList.remove('is-dragging');
-      if (moved < 6) vel = 22;                 /* a tap: one full 3D spin */
+      if (e.type === 'pointercancel') vel = 0;
+      else if (moved < 6) vel = 22;             /* a tap: one full 3D spin */
       settle();
     }
     listen(pic, 'pointerup', end);
     listen(pic, 'pointercancel', end);
+    listen(pic, 'click', function (e) {
+      if (reduce.matches || e.detail !== 0) return;
+      vel = 22;
+      settle();
+    });
   });
 
   return () => {
