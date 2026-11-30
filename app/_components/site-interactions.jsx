@@ -221,7 +221,6 @@ function initializeInteractions() {
     const spin = pic.querySelector('.hero-spin');
     const artwork = pic.querySelector('.hero-artwork');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const supportsLayers = CSS.supports('clip-path', 'polygon(evenodd, 0% 0%, 100% 0%, 0% 100%)');
 
     var rotY = 0, rotX = 0, vel = 0, startY = 0, lastX = 0, lastT = 0, moved = 0, dragging = false, raf = 0;
     cleanup.push(() => cancelAnimationFrame(raf));
@@ -247,14 +246,14 @@ function initializeInteractions() {
 
     function apply() {
       spin.style.transform = 'rotateY(' + rotY + 'deg) rotateX(' + rotX + 'deg)';
-      if (!supportsLayers) return;
 
       // Collapse the layers at the edge and back, where the source has no hidden detail.
       const angle = rotY * Math.PI / 180;
       const tilt = Math.abs(Math.sin(angle)) * 1.8 + Math.abs(rotX) / 25;
       const depth = Math.max(0, Math.cos(angle)) * Math.min(1, tilt);
-      artwork.style.setProperty('--hero-depth', depth);
-      artwork.classList.toggle('is-layered', depth > 0.12);
+      const layered = depth > 0.12;
+      artwork.style.setProperty('--hero-depth', layered ? depth : 0);
+      artwork.classList.toggle('is-layered', layered);
     }
     function settle() {
       cancelAnimationFrame(raf);

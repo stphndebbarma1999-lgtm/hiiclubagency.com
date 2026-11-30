@@ -865,7 +865,6 @@ main > section:not(:last-of-type) { padding-bottom: var(--s9); }
 .hero-text { grid-area: text; min-width: 0; }
 .hero-pic { grid-area: pic; justify-self: end; width: 100%; }
 .hero-pic img { width: 100%; height: auto; display: block; }
-.hero-artwork-original { filter: drop-shadow(0 14px 28px rgba(90, 0, 30, .35)); }
 .hero-actions { grid-area: actions; min-width: 0; }
 .inner-hero.has-pic { text-align: left; }
 .inner-hero.has-pic h1, .inner-hero.has-pic p { margin-left: 0; margin-right: 0; max-width: none; }
@@ -921,13 +920,11 @@ main > section:not(:last-of-type) { padding-bottom: var(--s9); }
   animation-play-state: paused;
 }
 .hero-pic img { -webkit-user-drag: none; pointer-events: none; }
-/* Keep the untouched image at rest and reveal depth during a front-facing turn. */
+/* Render the same layers at rest and during motion. Apply the shared shadow when they lie flat. */
+.hero-artwork:not(.is-layered) {
+  filter: drop-shadow(0 14px 28px rgba(90, 0, 30, .35));
+}
 .hero-artwork-layer {
   position: absolute;
-  inset: 0;
-  visibility: hidden;
-  pointer-events: none;
   transform: translateZ(calc(var(--hero-depth, 0) * var(--hero-layer-offset)));
 }
-.hero-artwork.is-layered .hero-artwork-original { visibility: hidden; }
-.hero-artwork.is-layered .hero-artwork-layer { visibility: visible; }
