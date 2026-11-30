@@ -1,4 +1,4 @@
-import { HeroPhones } from './_components/hero-phones'
+import { HeroArtwork } from './_components/hero-artwork'
 import { SitePage } from './_components/site-page'
 
 export const metadata = {
@@ -157,7 +157,7 @@ export default function Page() {
               </h1>
               <p className="hero-sub">Register your Hiiclub agency or create your Hiiclub host ID with our easy step-by-step guides. Check video-call rates, agency commission tiers and payment details, with WhatsApp help at every step.</p>
             </div>
-            <HeroPhones variant="home" />
+            <HeroArtwork variant="home" />
             <div className="hero-actions">
               <div className="btn-group">
                 <a href="/join-as-agency.html" className="btn btn-primary" data-cta="home-agency-guide">Join as Agency <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M11.3 4.3 9.9 5.7 13.2 9H3v2h10.2l-3.3 3.3 1.4 1.4L17 10z" /></svg></a>

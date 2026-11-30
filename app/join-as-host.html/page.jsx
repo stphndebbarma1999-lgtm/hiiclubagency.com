@@ -1,4 +1,4 @@
-import { HeroPhones } from '../_components/hero-phones'
+import { HeroArtwork } from '../_components/hero-artwork'
 import { SitePage } from '../_components/site-page'
 import { TutorialViewer } from '../_components/tutorial-viewer'
 
@@ -157,7 +157,7 @@ export default function Page() {
               <h1 id="host-hero-heading">Join Hiiclub as a Host</h1>
               <p>Become a Hiiclub host with our step-by-step guide: download the app, complete your profile and pass the interview. Review host requirements, video-call rates and payment details.</p>
             </div>
-            <HeroPhones variant="host" />
+            <HeroArtwork variant="host" />
             <div className="hero-actions">
               <div className="btn-group">
                 <a href="https://www.theamigas.com/agency-anchor-invite?union_invite_code=w0RUL8" className="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cta="host-apply-external">Open host application</a>

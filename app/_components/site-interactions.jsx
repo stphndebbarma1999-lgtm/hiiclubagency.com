@@ -219,11 +219,43 @@ function initializeInteractions() {
   /* ---- Hero image: drag to spin in 3D, tap for a full spin ---- */
   document.querySelectorAll('.hero-pic').forEach(function (pic) {
     const spin = pic.querySelector('.hero-spin');
+    const artwork = pic.querySelector('.hero-artwork');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const supportsLayers = CSS.supports('clip-path', 'polygon(evenodd, 0% 0%, 100% 0%, 0% 100%)');
 
     var rotY = 0, rotX = 0, vel = 0, startY = 0, lastX = 0, lastT = 0, moved = 0, dragging = false, raf = 0;
     cleanup.push(() => cancelAnimationFrame(raf));
-    function apply() { spin.style.transform = 'rotateY(' + rotY + 'deg) rotateX(' + rotX + 'deg)'; }
+
+    function resetSpin() {
+      cancelAnimationFrame(raf);
+      dragging = false;
+      rotY = 0;
+      rotX = 0;
+      vel = 0;
+      spin.style.transform = '';
+      artwork.classList.remove('is-layered');
+      artwork.style.removeProperty('--hero-depth');
+      pic.classList.remove('is-dragging', 'is-spinning');
+    }
+
+    function updateMotionPreference() {
+      pic.setAttribute('aria-disabled', String(reduce.matches));
+      if (reduce.matches) resetSpin();
+    }
+    updateMotionPreference();
+    listen(reduce, 'change', updateMotionPreference);
+
+    function apply() {
+      spin.style.transform = 'rotateY(' + rotY + 'deg) rotateX(' + rotX + 'deg)';
+      if (!supportsLayers) return;
+
+      // Collapse the layers at the edge and back, where the source has no hidden detail.
+      const angle = rotY * Math.PI / 180;
+      const tilt = Math.abs(Math.sin(angle)) * 1.8 + Math.abs(rotX) / 25;
+      const depth = Math.max(0, Math.cos(angle)) * Math.min(1, tilt);
+      artwork.style.setProperty('--hero-depth', depth);
+      artwork.classList.toggle('is-layered', depth > 0.12);
+    }
     function settle() {
       cancelAnimationFrame(raf);
       pic.classList.add('is-spinning');
@@ -234,7 +266,7 @@ function initializeInteractions() {
         var target = Math.round(rotY / 360) * 360;   /* glide back to facing forward */
         rotY += (target - rotY) * 0.12; rotX *= 0.85; apply();
         if (Math.abs(target - rotY) > 0.3 || Math.abs(rotX) > 0.3) { raf = requestAnimationFrame(step); return; }
-        rotY = 0; rotX = 0; spin.style.transform = ''; pic.classList.remove('is-spinning');
+        resetSpin();
       })();
     }
     listen(pic, 'pointerdown', function (e) {
@@ -260,7 +292,7 @@ function initializeInteractions() {
       dragging = false;
       pic.classList.remove('is-dragging');
       if (e.type === 'pointercancel') vel = 0;
-      else if (moved < 6) vel = 22;             /* a tap: one full 3D spin */
+      else if (moved < 6) vel = 22;
       settle();
     }
     listen(pic, 'pointerup', end);

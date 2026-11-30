@@ -1,4 +1,4 @@
-import { HeroPhones } from '../_components/hero-phones'
+import { HeroArtwork } from '../_components/hero-artwork'
 import { SitePage } from '../_components/site-page'
 import { TutorialViewer } from '../_components/tutorial-viewer'
 
@@ -157,7 +157,7 @@ export default function Page() {
               <h1 id="agency-hero-heading">Start Your Hiiclub Agency</h1>
               <p>Start your Hiiclub agency and invite hosts and sub-agents with our step-by-step guides. Review agency requirements, commission tiers and weekly payment details.</p>
             </div>
-            <HeroPhones variant="agency" />
+            <HeroArtwork variant="agency" />
             <div className="hero-actions">
               <div className="btn-group">
                 <a href="https://oms.hiiclub.live/h5/agency-register?parent_invite_code=w0RUL8" className="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cta="agency-apply-external">Open agency application</a>
